@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Estilos gerais do corpo da página */
+body {
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Container do checkbox */
+.checkbox-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+/* Esconde o checkbox original */
+.checkbox-container input[type="checkbox"] {
+    display: none;
+}
+
+/* Estiliza a label (que será o checkbox customizado) */
+.checkbox-container label {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #333;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    border: 3px solid #666;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* Efeito de brilho quando o checkbox é marcado */
+.checkbox-container input[type="checkbox"]:checked + label {
+    background-color: #0f0; /* Fundo verde */
+    border-color: #0f0;
+    box-shadow: 0 0 20px #0f0, 0 0 40px #0f0, 0 0 60px #0f0, 0 0 80px #0f0;
+}
+
+/* O "tick" (marca de seleção) dentro do checkbox */
+.checkbox-container label::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 30px;
+    height: 30px;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+/* Mostra o "tick" quando o checkbox é marcado */
+.checkbox-container input[type="checkbox"]:checked + label::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* Animação para o brilho */
+@keyframes glow {
+    0% { box-shadow: 0 0 20px #0f0, 0 0 40px #0f0; }
+    50% { box-shadow: 0 0 30px #0f0, 0 0 60px #0f0; }
+    100% { box-shadow: 0 0 20px #0f0, 0 0 40px #0f0; }
+}
+
+/* Aplica a animação do brilho quando marcado */
+.checkbox-container input[type="checkbox"]:checked + label {
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
